@@ -969,19 +969,26 @@
       </div>
       <div class="research-card fade-up delay-2">
         <div class="rc-number">03</div>
-        <div class="rc-lab">CV Course Project</div>
-        <h3 class="rc-title">Fairness in Dermatology AI: Skin Tone Disparities in Foundation Models</h3>
+        <div class="rc-lab">CS277 / BMDS271 · Course Project</div>
+        <h3 class="rc-title">Evaluating Retrieval-Augmented and Pretrained Dermatology Classification Across Skin Tones</h3>
         <p class="rc-desc">
-          Evaluating inference-time preprocessing interventions (lesion segmentation and grayscaling) 
-          on frozen foundation models (DermLIP, OpenCLIP) to address skin-tone-based performance disparities 
-          in kNN retrieval classification across Fitzpatrick Skin Type groups using the DDI dataset.
+          Testing lightweight, no-retraining fixes for skin-tone disparities in dermatology vision-language models on a 
+          6k-image Fitzpatrick17k subset: a dermatology-pretrained encoder (DermLIP) vs. general-purpose OpenCLIP, kNN 
+          retrieval vs. zero-shot classification, tone-aware retrieval, and a malignant-upweighted classifier. DermLIP and 
+          retrieval raised overall accuracy (86% vs. 48% zero-shot) but did not close light-dark gaps, and malignant 
+          detection still fell on darker skin, pointing to the need for more targeted interventions. I built the DermLIP 
+          embedding pipeline, logistic regression baseline and malignant-biased classifier.
         </p>
         <div class="rc-tags">
           <span class="rc-tag">Algorithmic Fairness</span>
           <span class="rc-tag">Medical Imaging</span>
-          <span class="rc-tag">Foundation Models</span>
+          <span class="rc-tag">Vision-Language Models</span>
+          <span class="rc-tag">Retrieval</span>
           <span class="rc-tag">Dermatology</span>
-          <span class="rc-tag">DDI Dataset</span>
+          <span class="rc-tag">Fitzpatrick17k</span>
+        </div>
+        <div class="rc-links">
+          <a class="rc-link" href="papers/derm-fairness-cs277-report.pdf" target="_blank" rel="noopener">Paper ↗</a>
         </div>
       </div>
       <div class="research-card fade-up delay-3">
