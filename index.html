@@ -453,6 +453,26 @@
       letter-spacing: 0.04em;
     }
 
+    .rc-links {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      margin-top: 1.25rem;
+    }
+
+    .rc-link {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent-light);
+      padding-bottom: 2px;
+      transition: border-color 0.2s ease;
+    }
+
+    .rc-link:hover { border-bottom-color: var(--accent); }
+
     /* ─── PROJECTS ─── */
     #projects {
       background: var(--ink);
@@ -966,41 +986,128 @@
       </div>
       <div class="research-card fade-up delay-3">
         <div class="rc-number">04</div>
-        <div class="rc-lab">CS224R · Reinforcement Learning for Clinical AI</div>
-        <h3 class="rc-title">RL-Refined Rubric Generation for EHR Classification (Demirel et al. repro + RL twist)</h3>
+        <div class="rc-lab">CS224R · Deep Reinforcement Learning</div>
+        <h3 class="rc-title">REFINE: Reinforcement-based EHR Feature Induction and Editing</h3>
         <p class="rc-desc">
-          Framing EHR rubric generation as a sequential decision-making problem. An LLM synthesizes a global rubric 
-          from an induction cohort of 40 patients; an RL policy then iteratively refines it via add/remove/modify field 
-          actions, optimizing for AUROC on binary clinical classification tasks. Reward balances performance gain 
-          against rubric complexity and LLM cost. Built on EHRSHOT with Gemini 2.5 Flash + Qwen3 embeddings.
+          Extending one-shot LLM rubric synthesis (LRRL, Demirel et al.) with a feedback loop: rubric construction is framed 
+          as a Markov decision process, and a GRPO-trained policy chooses among six deterministic rubric edits (drop 
+          low-variance fields, add trend or missingness features, split or coarsen fields) rewarded by downstream AUROC, 
+          with no extra LLM calls during training. A best-state rollout strategy prevents mid-trajectory collapse. REFINE 
+          improved AUROC over the one-shot baseline on all four EHRSHOT tasks tested, up to +0.070 on length of stay, with 
+          task-specific, clinically interpretable action preferences. I led the MDP formulation, GRPO training loop and 
+          policy design.
         </p>
         <div class="rc-tags">
           <span class="rc-tag">Reinforcement Learning</span>
+          <span class="rc-tag">GRPO</span>
           <span class="rc-tag">LLMs</span>
           <span class="rc-tag">EHR</span>
-          <span class="rc-tag">RAG</span>
           <span class="rc-tag">EHRSHOT</span>
-          <span class="rc-tag">Clinical NLP</span>
-          <span class="rc-tag">Agentic AI</span>
+          <span class="rc-tag">Representation Learning</span>
+        </div>
+        <div class="rc-links">
+          <a class="rc-link" href="papers/refine-cs224r-report.pdf" target="_blank" rel="noopener">Paper ↗</a>
+          <a class="rc-link" href="https://github.com/ayeeshi-poosarla/refine" target="_blank" rel="noopener">Code ↗</a>
         </div>
       </div>
-      <div class="research-card fade-up delay-3" style="grid-column: 1 / -1;">
+      <div class="research-card fade-up delay-3">
         <div class="rc-number">05</div>
         <div class="rc-lab">CS229 · Multi-Agent RL</div>
-        <h3 class="rc-title">IMPULSE: MARL for Prediction of Longitudinal Stress Episodes</h3>
+        <h3 class="rc-title">IMPULSE: Implementing MARL for the Prediction of Longitudinal Stress Episodes</h3>
         <p class="rc-desc">
-          Applying Multi-Agent Reinforcement Learning to wearable-based stress detection across multimodal 
-          physiological signals (ECG, EDA, BVP). Developing dataset-specific encoders robust to sensor failure, 
-          distribution shift, and biological heterogeneity across WESAD, CLAS, and SWELL-KW datasets. 
-          Evaluated under leave-one-subject-out cross-validation.
+          Treating multimodal sensor fusion as a sequential decision problem: frozen per-modality GRU encoders feed 
+          independent PPO actor-critic agents (cardiac, electrodermal, vascular) that learn when to trust their own signal 
+          from real-time entropy, SNR and variance proxies, then vote on stress. Across CLAS, SWELL-KW and the Empatica 
+          Wearable dataset under leave-one-subject-out evaluation, MARL achieved the best F1 on CLAS (0.817) and SWELL-KW 
+          (0.739) and the highest recall on Wearable (0.793), reducing subject-level collapse versus single-modality models. 
+          I led the CLAS preprocessing and baseline models.
         </p>
         <div class="rc-tags">
           <span class="rc-tag">MARL</span>
-          <span class="rc-tag">Wearables</span>
+          <span class="rc-tag">PPO</span>
+          <span class="rc-tag">GRU</span>
           <span class="rc-tag">Multimodal Fusion</span>
-          <span class="rc-tag">1D ResNet</span>
-          <span class="rc-tag">CNN-GRU</span>
+          <span class="rc-tag">Wearables</span>
           <span class="rc-tag">Stress Detection</span>
+        </div>
+        <div class="rc-links">
+          <a class="rc-link" href="papers/impulse-cs229-report.pdf" target="_blank" rel="noopener">Paper ↗</a>
+          <a class="rc-link" href="papers/impulse-cs229-poster.pdf" target="_blank" rel="noopener">Poster ↗</a>
+          <a class="rc-link" href="https://github.com/EashanM/impulse" target="_blank" rel="noopener">Code ↗</a>
+        </div>
+      </div>
+      <div class="research-card fade-up">
+        <div class="rc-number">06</div>
+        <div class="rc-lab">CS230 · Deep Learning</div>
+        <h3 class="rc-title">Beyond Phase Tracking: Predicting Menstrual Hormone Levels from Multimodal Wearable Signals</h3>
+        <p class="rc-desc">
+          Going past cycle-phase prediction to estimate the hormones themselves: 1D CNN and GRU models (with modality 
+          dropout) predict daily LH and E3G from Fitbit, glucose and symptom-diary signals in mcPHASES, benchmarked against 
+          calendar baselines across 12 tasks with five temporal folds. Deep models beat linear models on 11 of 12 tasks, 
+          though day-to-day tracking stayed hard; in irregular cycles the calendar broke down while the deep models held 
+          their level. I ran the regression tasks and ablations.
+        </p>
+        <div class="rc-tags">
+          <span class="rc-tag">Wearables</span>
+          <span class="rc-tag">Women's Health</span>
+          <span class="rc-tag">1D CNN</span>
+          <span class="rc-tag">GRU</span>
+          <span class="rc-tag">Modality Dropout</span>
+          <span class="rc-tag">mcPHASES</span>
+        </div>
+        <div class="rc-links">
+          <a class="rc-link" href="papers/cs230-hormone-prediction-report.pdf" target="_blank" rel="noopener">Paper ↗</a>
+          <a class="rc-link" href="papers/cs230-hormone-prediction-poster.pdf" target="_blank" rel="noopener">Poster ↗</a>
+          <a class="rc-link" href="https://github.com/tanyabhatia/wearable-hormone-estimation" target="_blank" rel="noopener">Code ↗</a>
+        </div>
+      </div>
+      <div class="research-card fade-up delay-1">
+        <div class="rc-number">07</div>
+        <div class="rc-lab">CS224W · Graph Neural Networks</div>
+        <h3 class="rc-title">Predicting Menstrual Hormone Levels from Wearable Data Using Graph Neural Networks</h3>
+        <p class="rc-desc">
+          Treating each 7-day window of wearable data as a graph, with one node per modality per day, to test whether
+          graph-based fusion beats conventional approaches. Benchmarked GCN, RGCN, GAT and Graph Transformer (GPS) models
+          against calendar, linear, XGBoost and CNN/GRU baselines for LH surge detection, E3G classification and hormone
+          regression. I built the GAT and GPS models and wrote them up for the team's Medium post. On the chronological split, GPS 
+          matched the best sequence models at LH-surge detection (balanced accuracy 0.71, AUROC 0.75), while a cycle-day 
+          calendar stayed hard to beat for E3G.
+        </p>
+        <div class="rc-tags">
+          <span class="rc-tag">GNNs</span>
+          <span class="rc-tag">GAT</span>
+          <span class="rc-tag">Graph Transformers</span>
+          <span class="rc-tag">Multimodal Fusion</span>
+          <span class="rc-tag">PyTorch Geometric</span>
+          <span class="rc-tag">Wearables</span>
+        </div>
+        <div class="rc-links">
+          <a class="rc-link" href="https://medium.com/@ayeeshi.poosarla/predicting-menstrual-hormone-levels-from-wearable-data-using-graph-neural-networks-4d00b67df847" target="_blank" rel="noopener">Blog post ↗</a>
+          <a class="rc-link" href="https://github.com/ayeeshi-poosarla/cs224w-final-project" target="_blank" rel="noopener">Code ↗</a>
+        </div>
+      </div>
+      <div class="research-card fade-up delay-2">
+        <div class="rc-number">08</div>
+        <div class="rc-lab">CS224V · Conversational Virtual Assistants with Deep Learning</div>
+        <h3 class="rc-title">OncoGuide: Can a Language Model Reconstruct an Oncology Guideline from Trial Reports?</h3>
+        <p class="rc-desc">
+          A benchmark that breaks clinical guideline curation into seven steps, from literature retrieval and trial 
+          extraction through GRADE certainty ratings, recommendations and patient-case decisions, and scores each against 
+          ASCO's living guideline for stage IV NSCLC with driver alterations. Given the panel's evidence, the model recovered 
+          83% of essential recommendation content but matched the panel's strength and evidence-quality labels only ~40% of 
+          the time; with its own retrieval, coverage fell to 35%. It still aced all 25 patient vignettes, showing that 
+          final-answer accuracy can hide where a model's evidence and judgment diverge. With Bridget Lin; mentored by Harshit Joshi.
+        </p>
+        <div class="rc-tags">
+          <span class="rc-tag">LLMs</span>
+          <span class="rc-tag">Clinical Guidelines</span>
+          <span class="rc-tag">Evidence Synthesis</span>
+          <span class="rc-tag">GRADE</span>
+          <span class="rc-tag">LLM-as-Judge</span>
+          <span class="rc-tag">Benchmark</span>
+        </div>
+        <div class="rc-links">
+          <a class="rc-link" href="papers/oncoguide-cs224v-paper.pdf" target="_blank" rel="noopener">Paper ↗</a>
         </div>
       </div>
     </div>
